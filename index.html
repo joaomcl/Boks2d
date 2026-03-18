@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Boks2D</title>
+    <link href="images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="scripts/sourceset_dependencies.js" async="async"></script>
+<link href="styles/style.css" rel="Stylesheet">
+<link href="styles/main.css" rel="Stylesheet">
+<link href="styles/prism.css" rel="Stylesheet">
+<link href="styles/logo-styles.css" rel="Stylesheet">
+<link href="ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="index.html" tabindex="1">
+                    Boks2D
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+0.1.1        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
+                        data-filter=":/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":/commonMain"
+                                       data-filter=":/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Boks2D
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" id="content" pageIds="Boks2D::////PointingToDeclaration//1558683979">
+  <div class="breadcrumbs"></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Boks2D</span></span></h1>
+    <div class="platform-hinted UnderCoverText" data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><p class="paragraph">Kotlin Multiplatform bindings for the <a href="https://box2d.org/">Box2D</a> physics engine.</p><h2 class="">Getting Started</h2><p class="paragraph">The API closely mirrors <a href="https://box2d.org/documentation/">Box2D v3</a>, so existing knowledge of Box2D translates directly. The examples below cover the most common use cases to get you started.</p><h3 class="">World</h3><p class="paragraph">The world is the root of the simulation. All bodies live inside it.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val world = World(WorldDef(gravity = Vec2(0f, -10f)))<br><br>world.step(1f / 60f, subStepCount = 4)<br><br>world.destroy() // always destroy when done</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph"><code class="lang-kotlin">step()</code> advances the simulation by one fixed timestep. Call it once per frame with a consistent value, typically <code class="lang-kotlin">1/60</code> seconds. <code class="lang-kotlin">subStepCount</code> controls accuracy vs performance (4 is a good default).</p><h3 class="">Bodies and Shapes</h3><p class="paragraph">A <strong>body</strong> defines position, rotation, and movement. A <strong>shape</strong> defines the collision geometry and physical properties. Every body needs at least one shape to participate in collisions.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// static body - never moves (ground, walls, obstacles)<br>val ground = world.createBody(BodyDef(type = BodyType.Static))<br>ground.createPolygonShape(<br>    ShapeDef(friction = 0.5f),<br>    Polygon.makeBox(halfWidth = 10f, halfHeight = 0.5f)<br>)<br><br>// dynamic body - moved by the physics engine<br>val ball = world.createBody(BodyDef(<br>    type = BodyType.Dynamic,<br>    position = Vec2(0f, 10f)<br>))<br>ball.createCircleShape(<br>    ShapeDef(density = 1f, friction = 0.3f, restitution = 0.6f),<br>    Circle(center = Vec2.Zero, radius = 0.5f)<br>)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Available shape types: <strong>Circle</strong>, <strong>Polygon</strong> (box or arbitrary convex hull), <strong>Capsule</strong>, <strong>Segment</strong>.</p><h3 class="">Reading State</h3><p class="paragraph">After each <code class="lang-kotlin">step()</code>, read the body's position and angle to update your renderer.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">world.step(1f / 60f, 4)<br><br>val position: Vec2 = ball.position  // world-space center<br>val angle: Float   = ball.angle     // radians</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Sleep</h3><p class="paragraph">Box2D automatically puts idle bodies to sleep to save CPU. Sleeping bodies do not generate contact events. If you need events to fire continuously (e.g. in tests or always-on sensors), disable sleep:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// globally<br>world.isSleepingEnabled = false<br><br>// per body<br>ball.isAwake = true</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Removing Bodies</h3><p class="paragraph">It is safe to call <code class="lang-kotlin">world.destroyBody()</code> any time after <code class="lang-kotlin">step()</code> returns. The only place you must <strong>not</strong> destroy a body is inside callbacks that fire <strong>during</strong> the step (e.g. <code class="lang-kotlin">setPreSolveCallback</code>), since the engine may still be processing that body on another thread.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">world.step(1f / 60f, 4)<br><br>// safe! step() has already returned<br>bodies.removeAll { body -&gt;<br>    (body.position.y &lt; -20f).also { if (it) world.destroyBody(body) }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Collision Events</h3><p class="paragraph">Contact events are <strong>opt-in per shape</strong> for performance. Enable them in <code class="lang-kotlin">ShapeDef</code>, then query after each <code class="lang-kotlin">step()</code>.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val ground = world.createBody(BodyDef(type = BodyType.Static))<br>ground.createPolygonShape(<br>    ShapeDef(enableContactEvents = true),<br>    Polygon.makeBox(10f, 0.5f)<br>)<br><br>val ball = world.createBody(BodyDef(type = BodyType.Dynamic, position = Vec2(0f, 5f)))<br>ball.createCircleShape(<br>    ShapeDef(density = 1f, restitution = 0.7f, enableContactEvents = true, enableHitEvents = true),<br>    Circle(Vec2.Zero, 0.5f)<br>)<br><br>world.step(1f / 60f, 4)<br><br>val events = world.getContactEvents()<br><br>// fired once when two shapes start touching<br>events.beginEvents.forEach { e -&gt; println(&quot;contact begin: ${e.shapeA} / ${e.shapeB}&quot;) }<br><br>// fired once when they stop touching<br>events.endEvents.forEach { e -&gt; println(&quot;contact end: ${e.shapeA} / ${e.shapeB}&quot;) }<br><br>// fired on significant impacts (speed &gt; world.hitEventThreshold, default 1 m/s)<br>events.hitEvents.forEach { e -&gt;<br>    println(&quot;impact at ${e.point}, speed=${e.approachSpeed} m/s&quot;)<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><blockquote class="quotation"><p class="paragraph"><strong>Note:</strong> <code class="lang-kotlin">endEvents</code> shapes may have been destroyed. Always check <code class="lang-kotlin">shape.isValid</code> before accessing them.</p></blockquote><blockquote class="quotation"><p class="paragraph"><strong>Note:</strong> Box2D suppresses restitution for low-speed impacts (<code class="lang-kotlin">restitutionThreshold</code>, default 1 m/s). If a bouncing body stops reacting, lower the threshold.</p></blockquote><h4 class="">Identifying objects in events</h4><p class="paragraph">Events give you a <code class="lang-kotlin">Shape</code>. Use <code class="lang-kotlin">shape.userData: Long</code> to map shapes back to your game objects.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// assign an id when creating the shape<br>val shape = ball.createCircleShape(ShapeDef(enableContactEvents = true), Circle(Vec2.Zero, 0.5f))<br>shape.userData = myGameObject.id  // any Long<br><br>// retrieve it in the event handler<br>val events = world.getContactEvents()<br>events.beginEvents.forEach { e -&gt;<br>    val objA = gameObjects[e.shapeA.userData]<br>    val objB = gameObjects[e.shapeB.userData]<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Collision Filtering</h3><p class="paragraph">Control which shapes collide with which using <strong>category</strong> and <strong>mask</strong> bits. A collision happens only when both shapes accept each other:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">collides = (A.categoryBits AND B.maskBits) ≠ 0<br>           AND<br>           (B.categoryBits AND A.maskBits) ≠ 0</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph"><code class="lang-kotlin">categoryBits</code> and <code class="lang-kotlin">maskBits</code> are <code class="lang-kotlin">ULong</code> (64 available categories). Use <code class="lang-kotlin">shl</code> for readable bit definitions:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">object Category {<br>    val CHARACTER = 1uL shl 0  // ...0001<br>    val OBSTACLE  = 1uL shl 1  // ...0010<br>    val PICKUP    = 1uL shl 2  // ...0100<br>}<br><br>// character: collides with obstacles and pickups<br>val characterShape = characterBody.createCircleShape(<br>    ShapeDef(filter = Filter(<br>        categoryBits = Category.CHARACTER,<br>        maskBits     = Category.OBSTACLE or Category.PICKUP<br>    )),<br>    Circle(Vec2.Zero, 0.5f)<br>)<br><br>// obstacle: collides with characters only (obstacles don't push pickups around)<br>val obstacleShape = obstacleBody.createPolygonShape(<br>    ShapeDef(filter = Filter(<br>        categoryBits = Category.OBSTACLE,<br>        maskBits     = Category.CHARACTER<br>    )),<br>    Polygon.makeBox(1f, 1f)<br>)<br><br>// pickup (coin, power-up): collides with characters only<br>val pickupShape = pickupBody.createCircleShape(<br>    ShapeDef(filter = Filter(<br>        categoryBits = Category.PICKUP,<br>        maskBits     = Category.CHARACTER<br>    )),<br>    Circle(Vec2.Zero, 0.3f)<br>)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div></div>
+  </div>
+  <h2 class="">Packages</h2>
+  <div class="table"><a data-name="263652023%2FPackages%2F1558683979" anchor-label="io.github.joaomcl.boks2d" id="263652023%2FPackages%2F1558683979" data-filterable-set=":/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-boks2-d/io.github.joaomcl.boks2d/index.html">io.github.joaomcl.boks2d</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="263652023%2FPackages%2F1558683979"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag common-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1802136123%2FPackages%2F1558683979" anchor-label="io.github.joaomcl.boks2d.collision" id="1802136123%2FPackages%2F1558683979" data-filterable-set=":/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-boks2-d/io.github.joaomcl.boks2d.collision/index.html">io.github.joaomcl.boks2d.collision</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1802136123%2FPackages%2F1558683979"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag common-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1035247942%2FPackages%2F1558683979" anchor-label="io.github.joaomcl.boks2d.core" id="-1035247942%2FPackages%2F1558683979" data-filterable-set=":/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-boks2-d/io.github.joaomcl.boks2d.core/index.html">io.github.joaomcl.boks2d.core</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1035247942%2FPackages%2F1558683979"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag common-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1407313284%2FPackages%2F1558683979" anchor-label="io.github.joaomcl.boks2d.joints" id="1407313284%2FPackages%2F1558683979" data-filterable-set=":/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-boks2-d/io.github.joaomcl.boks2d.joints/index.html">io.github.joaomcl.boks2d.joints</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1407313284%2FPackages%2F1558683979"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag common-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="339793123%2FPackages%2F1558683979" anchor-label="io.github.joaomcl.boks2d.math" id="339793123%2FPackages%2F1558683979" data-filterable-set=":/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-boks2-d/io.github.joaomcl.boks2d.math/index.html">io.github.joaomcl.boks2d.math</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="339793123%2FPackages%2F1558683979"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag common-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1137596403%2FPackages%2F1558683979" anchor-label="io.github.joaomcl.boks2d.shapes" id="-1137596403%2FPackages%2F1558683979" data-filterable-set=":/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="-boks2-d/io.github.joaomcl.boks2d.shapes/index.html">io.github.joaomcl.boks2d.shapes</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1137596403%2FPackages%2F1558683979"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag common-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

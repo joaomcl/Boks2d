@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Geometry</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Boks2D
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+0.1.1        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
+                        data-filter=":/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":/commonMain"
+                                       data-filter=":/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Boks2D
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Boks2D::io.github.joaomcl.boks2d.collision/Geometry///PointingToDeclaration//1558683979">
+  <div class="breadcrumbs"><a href="../../../index.html">Boks2D</a><span class="delimiter">/</span><a href="../index.html">io.github.joaomcl.boks2d.collision</a><span class="delimiter">/</span><span class="current">Geometry</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Geometry</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">object </span><a href="index.html">Geometry</a></div><p class="paragraph">Geometry utilities for computing hulls, testing point overlap, building polygons, and performing local ray casts against shape primitives.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-682802884%2FFunctions%2F1558683979" anchor-label="computeCapsuleAABB" id="-682802884%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-capsule-a-a-b-b.html"><span>compute</span><wbr></wbr><span>Capsule</span><wbr></wbr><span><span>AABB</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-682802884%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-capsule-a-a-b-b.html"><span class="token function">computeCapsuleAABB</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capsule<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-transform/index.html">Transform</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-a-a-b-b/index.html">AABB</a></div><div class="brief "><p class="paragraph">Compute the AABB of a transformed capsule.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1317551940%2FFunctions%2F1558683979" anchor-label="computeCapsuleMass" id="1317551940%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-capsule-mass.html"><span>compute</span><wbr></wbr><span>Capsule</span><wbr></wbr><span><span>Mass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1317551940%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-capsule-mass.html"><span class="token function">computeCapsuleMass</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capsule<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.core/-mass-data/index.html">MassData</a></div><div class="brief "><p class="paragraph">Compute mass properties of a capsule.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-892434834%2FFunctions%2F1558683979" anchor-label="computeCircleAABB" id="-892434834%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-circle-a-a-b-b.html"><span>compute</span><wbr></wbr><span>Circle</span><wbr></wbr><span><span>AABB</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-892434834%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-circle-a-a-b-b.html"><span class="token function">computeCircleAABB</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">circle<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-circle/index.html">Circle</a><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-transform/index.html">Transform</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-a-a-b-b/index.html">AABB</a></div><div class="brief "><p class="paragraph">Compute the AABB of a transformed circle.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-290237382%2FFunctions%2F1558683979" anchor-label="computeCircleMass" id="-290237382%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-circle-mass.html"><span>compute</span><wbr></wbr><span>Circle</span><wbr></wbr><span><span>Mass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-290237382%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-circle-mass.html"><span class="token function">computeCircleMass</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">circle<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-circle/index.html">Circle</a><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.core/-mass-data/index.html">MassData</a></div><div class="brief "><p class="paragraph">Compute mass properties of a circle.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1410510695%2FFunctions%2F1558683979" anchor-label="computeHull" id="1410510695%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-hull.html"><span>compute</span><wbr></wbr><span><span>Hull</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1410510695%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-hull.html"><span class="token function">computeHull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">points<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-hull/index.html">Hull</a></div><div class="brief "><p class="paragraph">Compute the convex hull of a set of points. Returns a hull with 0 points on failure.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1120629732%2FFunctions%2F1558683979" anchor-label="computePolygonAABB" id="-1120629732%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-polygon-a-a-b-b.html"><span>compute</span><wbr></wbr><span>Polygon</span><wbr></wbr><span><span>AABB</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1120629732%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-polygon-a-a-b-b.html"><span class="token function">computePolygonAABB</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">polygon<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-transform/index.html">Transform</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-a-a-b-b/index.html">AABB</a></div><div class="brief "><p class="paragraph">Compute the AABB of a transformed polygon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-148291484%2FFunctions%2F1558683979" anchor-label="computePolygonMass" id="-148291484%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-polygon-mass.html"><span>compute</span><wbr></wbr><span>Polygon</span><wbr></wbr><span><span>Mass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-148291484%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-polygon-mass.html"><span class="token function">computePolygonMass</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">polygon<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.core/-mass-data/index.html">MassData</a></div><div class="brief "><p class="paragraph">Compute mass properties of a convex polygon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1988126852%2FFunctions%2F1558683979" anchor-label="computeSegmentAABB" id="-1988126852%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compute-segment-a-a-b-b.html"><span>compute</span><wbr></wbr><span>Segment</span><wbr></wbr><span><span>AABB</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1988126852%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compute-segment-a-a-b-b.html"><span class="token function">computeSegmentAABB</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">segment<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-segment/index.html">Segment</a><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-transform/index.html">Transform</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-a-a-b-b/index.html">AABB</a></div><div class="brief "><p class="paragraph">Compute the AABB of a transformed line segment.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="891258424%2FFunctions%2F1558683979" anchor-label="makeBox" id="891258424%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-box.html"><span>make</span><wbr></wbr><span><span>Box</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="891258424%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-box.html"><span class="token function">makeBox</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">halfWidth<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">halfHeight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make a box polygon centered at the origin.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1210119784%2FFunctions%2F1558683979" anchor-label="makeOffsetBox" id="1210119784%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-offset-box.html"><span>make</span><wbr></wbr><span>Offset</span><wbr></wbr><span><span>Box</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1210119784%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-offset-box.html"><span class="token function">makeOffsetBox</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">halfWidth<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">halfHeight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">center<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">rotation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-rot/index.html">Rot</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make an offset box polygon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1575428680%2FFunctions%2F1558683979" anchor-label="makeOffsetPolygon" id="-1575428680%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-offset-polygon.html"><span>make</span><wbr></wbr><span>Offset</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1575428680%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-offset-polygon.html"><span class="token function">makeOffsetPolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hull<span class="token operator">: </span><a href="../-hull/index.html">Hull</a><span class="token punctuation">, </span></span><span class="parameter ">position<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">rotation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-rot/index.html">Rot</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make an offset convex polygon from a convex hull.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="849349259%2FFunctions%2F1558683979" anchor-label="makeOffsetRoundedBox" id="849349259%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-offset-rounded-box.html"><span>make</span><wbr></wbr><span>Offset</span><wbr></wbr><span>Rounded</span><wbr></wbr><span><span>Box</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="849349259%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-offset-rounded-box.html"><span class="token function">makeOffsetRoundedBox</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">halfWidth<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">halfHeight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">center<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">rotation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-rot/index.html">Rot</a><span class="token punctuation">, </span></span><span class="parameter ">radius<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make an offset rounded box polygon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1773415813%2FFunctions%2F1558683979" anchor-label="makeOffsetRoundedPolygon" id="-1773415813%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-offset-rounded-polygon.html"><span>make</span><wbr></wbr><span>Offset</span><wbr></wbr><span>Rounded</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1773415813%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-offset-rounded-polygon.html"><span class="token function">makeOffsetRoundedPolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hull<span class="token operator">: </span><a href="../-hull/index.html">Hull</a><span class="token punctuation">, </span></span><span class="parameter ">position<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">rotation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-rot/index.html">Rot</a><span class="token punctuation">, </span></span><span class="parameter ">radius<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make an offset rounded convex polygon from a convex hull.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1747877992%2FFunctions%2F1558683979" anchor-label="makePolygon" id="1747877992%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-polygon.html"><span>make</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1747877992%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-polygon.html"><span class="token function">makePolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hull<span class="token operator">: </span><a href="../-hull/index.html">Hull</a><span class="token punctuation">, </span></span><span class="parameter ">radius<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make a convex polygon from a convex hull.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="298829275%2FFunctions%2F1558683979" anchor-label="makeRoundedBox" id="298829275%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-rounded-box.html"><span>make</span><wbr></wbr><span>Rounded</span><wbr></wbr><span><span>Box</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="298829275%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-rounded-box.html"><span class="token function">makeRoundedBox</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">halfWidth<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">halfHeight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">radius<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make a rounded box polygon centered at the origin.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1703694532%2FFunctions%2F1558683979" anchor-label="makeSquare" id="-1703694532%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="make-square.html"><span>make</span><wbr></wbr><span><span>Square</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1703694532%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="make-square.html"><span class="token function">makeSquare</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">halfWidth<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Make a square polygon (box with equal half-widths).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="700576140%2FFunctions%2F1558683979" anchor-label="pointInCapsule" id="700576140%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="point-in-capsule.html"><span>point</span><wbr></wbr><span>In</span><wbr></wbr><span><span>Capsule</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="700576140%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="point-in-capsule.html"><span class="token function">pointInCapsule</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">point<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">capsule<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Test a point for overlap with a capsule in local space.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-121278344%2FFunctions%2F1558683979" anchor-label="pointInCircle" id="-121278344%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="point-in-circle.html"><span>point</span><wbr></wbr><span>In</span><wbr></wbr><span><span>Circle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-121278344%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="point-in-circle.html"><span class="token function">pointInCircle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">point<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">circle<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-circle/index.html">Circle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Test a point for overlap with a circle in local space.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1712606798%2FFunctions%2F1558683979" anchor-label="pointInPolygon" id="-1712606798%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="point-in-polygon.html"><span>point</span><wbr></wbr><span>In</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1712606798%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="point-in-polygon.html"><span class="token function">pointInPolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">point<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">polygon<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Test a point for overlap with a convex polygon in local space.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1943857485%2FFunctions%2F1558683979" anchor-label="rayCastCapsule" id="-1943857485%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ray-cast-capsule.html"><span>ray</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Capsule</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1943857485%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="ray-cast-capsule.html"><span class="token function">rayCastCapsule</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-ray-cast-input/index.html">RayCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">capsule<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Ray cast versus capsule shape in local space. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="616287211%2FFunctions%2F1558683979" anchor-label="rayCastCircle" id="616287211%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ray-cast-circle.html"><span>ray</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Circle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="616287211%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="ray-cast-circle.html"><span class="token function">rayCastCircle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-ray-cast-input/index.html">RayCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">circle<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-circle/index.html">Circle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Ray cast versus circle shape in local space. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1201675757%2FFunctions%2F1558683979" anchor-label="rayCastPolygon" id="-1201675757%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ray-cast-polygon.html"><span>ray</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1201675757%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="ray-cast-polygon.html"><span class="token function">rayCastPolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-ray-cast-input/index.html">RayCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">polygon<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Ray cast versus polygon shape in local space. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1315869489%2FFunctions%2F1558683979" anchor-label="rayCastSegment" id="1315869489%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ray-cast-segment.html"><span>ray</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Segment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1315869489%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="ray-cast-segment.html"><span class="token function">rayCastSegment</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-ray-cast-input/index.html">RayCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">segment<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-segment/index.html">Segment</a><span class="token punctuation">, </span></span><span class="parameter ">oneSided<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Ray cast versus segment shape in local space. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="16990931%2FFunctions%2F1558683979" anchor-label="shapeCastCapsule" id="16990931%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape-cast-capsule.html"><span>shape</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Capsule</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="16990931%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="shape-cast-capsule.html"><span class="token function">shapeCastCapsule</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-shape-cast-input/index.html">ShapeCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">capsule<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Shape cast versus a capsule. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2071915837%2FFunctions%2F1558683979" anchor-label="shapeCastCircle" id="2071915837%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape-cast-circle.html"><span>shape</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Circle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2071915837%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="shape-cast-circle.html"><span class="token function">shapeCastCircle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-shape-cast-input/index.html">ShapeCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">circle<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-circle/index.html">Circle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Shape cast versus a circle. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1439105293%2FFunctions%2F1558683979" anchor-label="shapeCastPolygon" id="-1439105293%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape-cast-polygon.html"><span>shape</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1439105293%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="shape-cast-polygon.html"><span class="token function">shapeCastPolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-shape-cast-input/index.html">ShapeCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">polygon<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Shape cast versus a polygon. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1742979437%2FFunctions%2F1558683979" anchor-label="shapeCastSegment" id="-1742979437%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape-cast-segment.html"><span>shape</span><wbr></wbr><span>Cast</span><wbr></wbr><span><span>Segment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1742979437%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="shape-cast-segment.html"><span class="token function">shapeCastSegment</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-shape-cast-input/index.html">ShapeCastInput</a><span class="token punctuation">, </span></span><span class="parameter ">segment<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-segment/index.html">Segment</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-cast-output/index.html">CastOutput</a></div><div class="brief "><p class="paragraph">Shape cast versus a segment. Initial overlap is treated as a miss.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="825428775%2FFunctions%2F1558683979" anchor-label="transformPolygon" id="825428775%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="transform-polygon.html"><span>transform</span><wbr></wbr><span><span>Polygon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="825428775%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="transform-polygon.html"><span class="token function">transformPolygon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-transform/index.html">Transform</a><span class="token punctuation">, </span></span><span class="parameter ">polygon<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-polygon/index.html">Polygon</a></div><div class="brief "><p class="paragraph">Transform a polygon. Useful for transferring a shape from one body to another.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1754455059%2FFunctions%2F1558683979" anchor-label="validateHull" id="-1754455059%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="validate-hull.html"><span>validate</span><wbr></wbr><span><span>Hull</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1754455059%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="validate-hull.html"><span class="token function">validateHull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hull<span class="token operator">: </span><a href="../-hull/index.html">Hull</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Validate a previously computed hull. This is expensive and should not be called at runtime.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>World</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Boks2D
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+0.1.1        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
+                        data-filter=":/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":/commonMain"
+                                       data-filter=":/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Boks2D
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Boks2D::io.github.joaomcl.boks2d.core/World///PointingToDeclaration//1558683979">
+  <div class="breadcrumbs"><a href="../../../index.html">Boks2D</a><span class="delimiter">/</span><a href="../index.html">io.github.joaomcl.boks2d.core</a><span class="delimiter">/</span><span class="current">World</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>World</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="index.html">World</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../-world-def/index.html">WorldDef</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">A physics world that contains bodies and manages simulation.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>def</span></span></u></div></span></div><div><div class="title"><p class="paragraph">World configuration. Use WorldDef() for defaults or customize as needed.</p></div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="179070326%2FConstructors%2F1558683979" anchor-label="World" id="179070326%2FConstructors%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-world.html"><span><span>World</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="179070326%2FConstructors%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../-world-def/index.html">WorldDef</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1176741727%2FProperties%2F1558683979" anchor-label="awakeBodyCount" id="-1176741727%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="awake-body-count.html"><span>awake</span><wbr></wbr><span>Body</span><wbr></wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1176741727%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="awake-body-count.html">awakeBodyCount</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Get the number of awake bodies.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-972311997%2FProperties%2F1558683979" anchor-label="gravity" id="-972311997%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="gravity.html"><span><span>gravity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-972311997%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="gravity.html">gravity</a><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a></div><div class="brief "><p class="paragraph">The gravity vector.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2069159661%2FProperties%2F1558683979" anchor-label="hitEventThreshold" id="2069159661%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hit-event-threshold.html"><span>hit</span><wbr></wbr><span>Event</span><wbr></wbr><span><span>Threshold</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2069159661%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="hit-event-threshold.html">hitEventThreshold</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The hit event speed threshold, usually in m/s. Collisions above this speed generate hit events.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1043811671%2FProperties%2F1558683979" anchor-label="isContinuousEnabled" id="-1043811671%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-continuous-enabled.html"><span>is</span><wbr></wbr><span>Continuous</span><wbr></wbr><span><span>Enabled</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1043811671%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="is-continuous-enabled.html">isContinuousEnabled</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Enable or disable continuous collision.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2023803707%2FProperties%2F1558683979" anchor-label="isSleepingEnabled" id="-2023803707%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-sleeping-enabled.html"><span>is</span><wbr></wbr><span>Sleeping</span><wbr></wbr><span><span>Enabled</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2023803707%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="is-sleeping-enabled.html">isSleepingEnabled</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Enable or disable sleeping.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1249941473%2FProperties%2F1558683979" anchor-label="isValid" id="-1249941473%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-valid.html"><span>is</span><wbr></wbr><span><span>Valid</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1249941473%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="is-valid.html">isValid</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Check if this world reference is valid.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1392871801%2FProperties%2F1558683979" anchor-label="maximumLinearSpeed" id="-1392871801%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="maximum-linear-speed.html"><span>maximum</span><wbr></wbr><span>Linear</span><wbr></wbr><span><span>Speed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1392871801%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="maximum-linear-speed.html">maximumLinearSpeed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The maximum linear speed, usually in m/s.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1259813080%2FProperties%2F1558683979" anchor-label="restitutionThreshold" id="-1259813080%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="restitution-threshold.html"><span>restitution</span><wbr></wbr><span><span>Threshold</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1259813080%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="restitution-threshold.html">restitutionThreshold</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The restitution speed threshold, usually in m/s. Collisions above this speed have restitution applied.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-70911820%2FProperties%2F1558683979" anchor-label="userData" id="-70911820%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="user-data.html"><span>user</span><wbr></wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-70911820%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="user-data.html">userData</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">User data stored as a Long. Can be used as a key in a Map<Long, T> for associating arbitrary objects with this world.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1479886185%2FFunctions%2F1558683979" anchor-label="castMover" id="1479886185%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cast-mover.html"><span>cast</span><wbr></wbr><span><span>Mover</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1479886185%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="cast-mover.html"><span class="token function">castMover</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">mover<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a><span class="token punctuation">, </span></span><span class="parameter ">translation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Cast a capsule mover and return the closest hit fraction. This is a simplified query for character movement.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="220663667%2FFunctions%2F1558683979" anchor-label="castRay" id="220663667%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cast-ray.html"><span>cast</span><wbr></wbr><span><span>Ray</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="220663667%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="cast-ray.html"><span class="token function">castRay</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">origin<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">translation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default<span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-tree-stats/index.html">TreeStats</a></div><div class="brief "><p class="paragraph">Cast a ray against the world. The callback is called for each shape hit. Return the fraction to clip the ray for the next hit, 0 to terminate, or 1 to not clip.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-625047632%2FFunctions%2F1558683979" anchor-label="castRayClosest" id="-625047632%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cast-ray-closest.html"><span>cast</span><wbr></wbr><span>Ray</span><wbr></wbr><span><span>Closest</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-625047632%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="cast-ray-closest.html"><span class="token function">castRayClosest</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">origin<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">translation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-ray-result/index.html">RayResult</a></div><div class="brief "><p class="paragraph">Cast a ray and return the closest hit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="762391273%2FFunctions%2F1558683979" anchor-label="castShape" id="762391273%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cast-shape.html"><span>cast</span><wbr></wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="762391273%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="cast-shape.html"><span class="token function">castShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">proxy<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-shape-proxy/index.html">ShapeProxy</a><span class="token punctuation">, </span></span><span class="parameter ">translation<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default<span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.math/-vec2/index.html">Vec2</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-tree-stats/index.html">TreeStats</a></div><div class="brief "><p class="paragraph">Cast a shape against the world. The callback is called for each shape hit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1306707313%2FFunctions%2F1558683979" anchor-label="collideMover" id="-1306707313%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="collide-mover.html"><span>collide</span><wbr></wbr><span><span>Mover</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1306707313%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="collide-mover.html"><span class="token function">collideMover</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">mover<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.shapes/-capsule/index.html">Capsule</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default<span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.collision/-plane-result/index.html">PlaneResult</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Collide a capsule mover with the world. The callback receives collision planes.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1924196298%2FFunctions%2F1558683979" anchor-label="createBody" id="1924196298%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-body.html"><span>create</span><wbr></wbr><span><span>Body</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1924196298%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-body.html"><span class="token function">createBody</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../-body-def/index.html">BodyDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-body/index.html">Body</a></div><div class="brief "><p class="paragraph">Create a new body in this world.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-115554852%2FFunctions%2F1558683979" anchor-label="createDistanceJoint" id="-115554852%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-distance-joint.html"><span>create</span><wbr></wbr><span>Distance</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-115554852%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-distance-joint.html"><span class="token function">createDistanceJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-distance-joint-def/index.html">DistanceJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a distance joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-317448260%2FFunctions%2F1558683979" anchor-label="createFilterJoint" id="-317448260%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-filter-joint.html"><span>create</span><wbr></wbr><span>Filter</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-317448260%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-filter-joint.html"><span class="token function">createFilterJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-filter-joint-def/index.html">FilterJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a filter joint to disable collision between two bodies. This is more efficient than using collision filtering when you need to disable collision between a specific pair of bodies.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-290701530%2FFunctions%2F1558683979" anchor-label="createMotorJoint" id="-290701530%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-motor-joint.html"><span>create</span><wbr></wbr><span>Motor</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-290701530%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-motor-joint.html"><span class="token function">createMotorJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-motor-joint-def/index.html">MotorJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a motor joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-104484154%2FFunctions%2F1558683979" anchor-label="createMouseJoint" id="-104484154%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-mouse-joint.html"><span>create</span><wbr></wbr><span>Mouse</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-104484154%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-mouse-joint.html"><span class="token function">createMouseJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-mouse-joint-def/index.html">MouseJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a mouse joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="97199796%2FFunctions%2F1558683979" anchor-label="createPrismaticJoint" id="97199796%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-prismatic-joint.html"><span>create</span><wbr></wbr><span>Prismatic</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="97199796%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-prismatic-joint.html"><span class="token function">createPrismaticJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-prismatic-joint-def/index.html">PrismaticJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a prismatic (slider) joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1038796284%2FFunctions%2F1558683979" anchor-label="createRevoluteJoint" id="1038796284%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-revolute-joint.html"><span>create</span><wbr></wbr><span>Revolute</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1038796284%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-revolute-joint.html"><span class="token function">createRevoluteJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-revolute-joint-def/index.html">RevoluteJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a revolute (hinge) joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="573939708%2FFunctions%2F1558683979" anchor-label="createWeldJoint" id="573939708%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-weld-joint.html"><span>create</span><wbr></wbr><span>Weld</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="573939708%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-weld-joint.html"><span class="token function">createWeldJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-weld-joint-def/index.html">WeldJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a weld joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1719656666%2FFunctions%2F1558683979" anchor-label="createWheelJoint" id="1719656666%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-wheel-joint.html"><span>create</span><wbr></wbr><span>Wheel</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1719656666%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="create-wheel-joint.html"><span class="token function">createWheelJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">def<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-wheel-joint-def/index.html">WheelJointDef</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></div><div class="brief "><p class="paragraph">Create a wheel joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="804322839%2FFunctions%2F1558683979" anchor-label="destroy" id="804322839%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="destroy.html"><span><span>destroy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="804322839%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="destroy.html"><span class="token function">destroy</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Destroy this world and all its contents. After calling this, the world should not be used.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1842951299%2FFunctions%2F1558683979" anchor-label="destroyBody" id="-1842951299%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="destroy-body.html"><span>destroy</span><wbr></wbr><span><span>Body</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1842951299%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="destroy-body.html"><span class="token function">destroyBody</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">body<span class="token operator">: </span><a href="../-body/index.html">Body</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Destroy a body and remove it from the world.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="177013835%2FFunctions%2F1558683979" anchor-label="destroyJoint" id="177013835%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="destroy-joint.html"><span>destroy</span><wbr></wbr><span><span>Joint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="177013835%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="destroy-joint.html"><span class="token function">destroyJoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">joint<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.joints/-joint/index.html">Joint</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Destroy a joint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="855191146%2FFunctions%2F1558683979" anchor-label="explode" id="855191146%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="explode.html"><span><span>explode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="855191146%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="explode.html"><span class="token function">explode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">explosionDef<span class="token operator">: </span><a href="../-explosion-def/index.html">ExplosionDef</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Apply a radial explosion.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-348462688%2FFunctions%2F1558683979" anchor-label="getBodyEvents" id="-348462688%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-body-events.html"><span>get</span><wbr></wbr><span>Body</span><wbr></wbr><span><span>Events</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-348462688%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="get-body-events.html"><span class="token function">getBodyEvents</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-body-events/index.html">BodyEvents</a></div><div class="brief "><p class="paragraph">Get body move events from the last simulation step. Body move events indicate bodies that have moved and can be used to update game objects.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1064281318%2FFunctions%2F1558683979" anchor-label="getContactEvents" id="1064281318%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-contact-events.html"><span>get</span><wbr></wbr><span>Contact</span><wbr></wbr><span><span>Events</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1064281318%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="get-contact-events.html"><span class="token function">getContactEvents</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-contact-events/index.html">ContactEvents</a></div><div class="brief "><p class="paragraph">Get contact events from the last simulation step.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-350714876%2FFunctions%2F1558683979" anchor-label="getCounters" id="-350714876%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-counters.html"><span>get</span><wbr></wbr><span><span>Counters</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-350714876%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="get-counters.html"><span class="token function">getCounters</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-counters/index.html">Counters</a></div><div class="brief "><p class="paragraph">Get world simulation counters for diagnostics.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="324093192%2FFunctions%2F1558683979" anchor-label="getSensorEvents" id="324093192%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-sensor-events.html"><span>get</span><wbr></wbr><span>Sensor</span><wbr></wbr><span><span>Events</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="324093192%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="get-sensor-events.html"><span class="token function">getSensorEvents</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-sensor-events/index.html">SensorEvents</a></div><div class="brief "><p class="paragraph">Get sensor events from the last simulation step.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="618841065%2FFunctions%2F1558683979" anchor-label="overlapAABB" id="618841065%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlap-a-a-b-b.html"><span>overlap</span><wbr></wbr><span><span>AABB</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="618841065%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="overlap-a-a-b-b.html"><span class="token function">overlapAABB</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">aabb<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-a-a-b-b/index.html">AABB</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default<span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-tree-stats/index.html">TreeStats</a></div><div class="brief "><p class="paragraph">Query an AABB for overlapping shapes. The callback is called for each shape found. Return true from the callback to continue the query, false to stop.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1940001513%2FFunctions%2F1558683979" anchor-label="overlapShape" id="-1940001513%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="overlap-shape.html"><span>overlap</span><wbr></wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1940001513%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="overlap-shape.html"><span class="token function">overlapShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">proxy<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-shape-proxy/index.html">ShapeProxy</a><span class="token punctuation">, </span></span><span class="parameter ">filter<span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-query-filter/index.html">QueryFilter</a><span class="token operator"> = </span>QueryFilter.Default<span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.github.joaomcl.boks2d.collision/-tree-stats/index.html">TreeStats</a></div><div class="brief "><p class="paragraph">Query for shapes overlapping a shape proxy. The callback is called for each shape found. Return true from the callback to continue the query, false to stop.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1554635097%2FFunctions%2F1558683979" anchor-label="setContactTuning" id="-1554635097%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-contact-tuning.html"><span>set</span><wbr></wbr><span>Contact</span><wbr></wbr><span><span>Tuning</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1554635097%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="set-contact-tuning.html"><span class="token function">setContactTuning</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hertz<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">dampingRatio<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">pushSpeed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adjust contact tuning parameters.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-892124806%2FFunctions%2F1558683979" anchor-label="setCustomFilterCallback" id="-892124806%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-custom-filter-callback.html"><span>set</span><wbr></wbr><span>Custom</span><wbr></wbr><span>Filter</span><wbr></wbr><span><span>Callback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-892124806%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="set-custom-filter-callback.html"><span class="token function">setCustomFilterCallback</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set a custom collision filter callback. This is called before contact creation. Return false to disable a contact between two shapes.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-793449605%2FFunctions%2F1558683979" anchor-label="setFrictionCallback" id="-793449605%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-friction-callback.html"><span>set</span><wbr></wbr><span>Friction</span><wbr></wbr><span><span>Callback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-793449605%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="set-friction-callback.html"><span class="token function">setFrictionCallback</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set a custom friction callback for computing friction between two surfaces.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1170023501%2FFunctions%2F1558683979" anchor-label="setPreSolveCallback" id="1170023501%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-pre-solve-callback.html"><span>set</span><wbr></wbr><span>Pre</span><wbr></wbr><span>Solve</span><wbr></wbr><span><span>Callback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1170023501%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="set-pre-solve-callback.html"><span class="token function">setPreSolveCallback</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">, </span><a href="../../io.github.joaomcl.boks2d.shapes/-shape/index.html">Shape</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set a pre-solve callback. This is called after contact creation but before the solver. Return false to disable the contact for this step.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1475647567%2FFunctions%2F1558683979" anchor-label="setRestitutionCallback" id="1475647567%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-restitution-callback.html"><span>set</span><wbr></wbr><span>Restitution</span><wbr></wbr><span><span>Callback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1475647567%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="set-restitution-callback.html"><span class="token function">setRestitutionCallback</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">callback<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set a custom restitution callback for computing restitution between two surfaces.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1402018991%2FFunctions%2F1558683979" anchor-label="step" id="1402018991%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="step.html"><span><span>step</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1402018991%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="step.html"><span class="token function">step</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">timeStep<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">subStepCount<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Advance the simulation by one time step.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
