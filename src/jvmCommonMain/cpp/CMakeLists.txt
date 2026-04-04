@@ -42,9 +42,10 @@ target_link_libraries(boks2d PRIVATE
     box2d
 )
 
-# Android-specific: link with log library
+# Android-specific: link with log library and align ELF for 16 KB page sizes
 if(ANDROID)
     target_link_libraries(boks2d PRIVATE log)
+    target_link_options(boks2d PRIVATE "-Wl,-z,max-page-size=16384")
 endif()
 
 # Platform-specific settings
